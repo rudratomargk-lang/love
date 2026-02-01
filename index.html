@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Elusive Valentine's Buttons</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            user-select: none;
+            touch-action: manipulation;
+        }
+        
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+            z-index: 10;
+            padding: 15px;
+        }
+        
+        h1 {
+            color: #d32f2f;
+            font-size: clamp(2.2rem, 7vw, 3.5rem);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.2;
+            word-wrap: break-word;
+        }
+        
+        .subtitle {
+            color: #c62828;
+            font-size: clamp(1.1rem, 4vw, 1.5rem);
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+        
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            margin: 30px 0;
+            position: relative;
+            min-height: 280px;
+            width: 100%;
+        }
+        
+        .valentine-button {
+            padding: clamp(16px, 4vw, 20px) clamp(30px, 6vw, 40px);
+            font-size: clamp(1.5rem, 5vw, 1.8rem);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: absolute;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            font-weight: bold;
+            z-index: 100;
+            width: auto;
+            min-width: 180px;
+            max-width: 90%;
+            white-space: nowrap;
+            touch-action: none;
+        }
+        
+        /* Prevent text selection on buttons */
+        .valentine-button::selection {
+            background: transparent;
+        }
+        
+        #yesButton {
+            background: linear-gradient(135deg, #ff4081 0%, #f50057 100%);
+            color: white;
+            left: 50%;
+            top: 30%;
+            transform: translateX(-50%);
+        }
+        
+        #noButton {
+            background: linear-gradient(135deg, #bdbdbd 0%, #9e9e9e 100%);
+            color: white;
+            left: 50%;
+            top: 60%;
+            transform: translateX(-50%);
+        }
+        
+        .valentine-button:active {
+            transform: scale(0.95) translateX(-50%);
+        }
+        
+        .message {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: clamp(20px, 4vw, 30px);
+            margin-top: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            display: none;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .message h2 {
+            color: #d32f2f;
+            margin-bottom: 15px;
+            font-size: clamp(1.5rem, 5vw, 1.8rem);
+        }
+        
+        .message p {
+            color: #555;
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .instructions {
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 25px;
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            color: #d32f2f;
+            line-height: 1.5;
+            border: 2px dashed #ff4081;
+        }
+        
+        /* Balloons - Optimized for mobile */
+        .balloon {
+            position: absolute;
+            width: clamp(40px, 10vw, 60px);
+            height: clamp(50px, 12vw, 70px);
+            border-radius: 50%;
+            z-index: 1;
+            animation: float 10s infinite ease-in-out;
+            will-change: transform;
+        }
+        
+        .balloon:before {
+            content: "";
+            position: absolute;
+            width: 1px;
+            height: 30px;
+            background-color: rgba(0, 0, 0, 0.2);
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Fewer balloons on mobile for better performance */
+        .balloon:nth-child(1) { background-color: #ff4081; top: 5%; left: 5%; animation-delay: 0s; }
+        .balloon:nth-child(2) { background-color: #f50057; top: 15%; right: 10%; animation-delay: 2s; }
+        .balloon:nth-child(3) { background-color: #ff80ab; bottom: 20%; left: 10%; animation-delay: 4s; }
+        .balloon:nth-child(4) { background-color: #ff4081; bottom: 10%; right: 5%; animation-delay: 6s; }
+        
+        /* Hearts - Optimized for mobile */
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: clamp(16px, 4vw, 24px);
+            animation: fall linear infinite;
+            z-index: 1;
+            will-change: transform;
+            pointer-events: none;
+        }
+        
+        /* Animations optimized for mobile */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(3deg);
+            }
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Footer */
+        footer {
+            position: fixed;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+            color: #d32f2f;
+            font-size: clamp(0.8rem, 3vw, 1rem);
+            z-index: 10;
+            padding: 0 15px;
+        }
+        
+        /* Mobile-specific adjustments */
+        @media (max-width: 768px) {
+            .buttons-container {
+                min-height: 320px;
+            }
+            
+            #yesButton {
+                top: 25%;
+            }
+            
+            #noButton {
+                top: 65%;
+            }
+            
+            .balloon:nth-child(n+5) {
+                display: none; /* Hide extra balloons on mobile */
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .buttons-container {
+                min-height: 350px;
+            }
+            
+            .valentine-button {
+                min-width: 160px;
+            }
+            
+            /* Reduce animations on low-end devices */
+            @media (prefers-reduced-motion: reduce) {
+                .balloon, .heart {
+                    animation: none;
+                }
+            }
+        }
+        
+        /* Landscape mode optimization */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .buttons-container {
+                min-height: 220px;
+                flex-direction: row;
+                gap: 20px;
+            }
+            
+            #yesButton, #noButton {
+                position: relative;
+                left: auto;
+                top: auto;
+                transform: none;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+                margin-bottom: 20px;
+            }
+        }
+        
+        /* Prevent zoom on double-tap */
+        button, .valentine-button {
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body>
+    <!-- Balloons (reduced count for mobile performance) -->
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    
+    <!-- Falling Hearts -->
+    <div id="hearts-container"></div>
+    
+    <div class="container">
+        <h1><i class="fas fa-heart"></i> Valentine's Day <i class="fas fa-heart"></i></h1>
+        <p class="subtitle">Will you be my Valentine? Try to tap a button!</p>
+        
+        <div class="buttons-container">
+            <button class="valentine-button" id="yesButton">YES <i class="fas fa-heart"></i></button>
+            <button class="valentine-button" id="noButton">NO <i class="far fa-times-circle"></i></button>
+        </div>
+        
+        <div class="instructions">
+            <i class="fas fa-mobile-alt"></i> These buttons are shy! Try to tap them but they'll move away! (Works with touch too!)
+        </div>
+        
+        <div class="message" id="message">
+            <h2>Happy Valentine's Day! <i class="fas fa-heart"></i></h2>
+            <p>Even though the buttons wouldn't let you tap them, I hope you have a wonderful Valentine's Day filled with love, joy, and happiness. You're amazing!</p>
+            <p>Remember: The best things in life aren't things - they're the people we love. <i class="fas fa-heartbeat"></i></p>
+        </div>
+    </div>
+    
+    <footer>
+        Made with <i class="fas fa-heart" style="color:#ff4081"></i> for Valentine's Day
+    </footer>
+    
+    <script>
+        // Optimized for mobile performance
+        document.addEventListener('DOMContentLoaded', function() {
+            // Reduce heart count for mobile devices
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            const heartCount = isMobile ? 12 : 20;
+            
+            // Generate falling hearts
+            const heartsContainer = document.getElementById('hearts-container');
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                heartsContainer.appendChild(heart);
+            }
+            
+            // Get the buttons
+            const yesButton = document.getElementById('yesButton');
+            const noButton = document.getElementById('noButton');
+            const message = document.getElementById('message');
+            
+            // Track button positions for mobile
+            let buttonPositions = {
+                yes: { x: 50, y: 30 }, // percentage values
+                no: { x: 50, y: 60 }
+            };
+            
+            // Initialize button positions
+            function initializeButtons() {
+                const container = document.querySelector('.buttons-container');
+                const containerRect = container.getBoundingClientRect();
+                
+                // Set initial positions based on percentages
+                updateButtonPosition(yesButton, buttonPositions.yes.x, buttonPositions.yes.y, containerRect);
+                updateButtonPosition(noButton, buttonPositions.no.x, buttonPositions.no.y, containerRect);
+            }
+            
+            // Update button position
+            function updateButtonPosition(button, percentX, percentY, containerRect) {
+                const buttonWidth = button.offsetWidth;
+                const buttonHeight = button.offsetHeight;
+                
+                // Calculate pixel positions based on percentages
+                const pixelX = (percentX / 100) * containerRect.width - buttonWidth / 2;
+                const pixelY = (percentY / 100) * containerRect.height - buttonHeight / 2;
+                
+                // Ensure button stays within container
+                const maxX = containerRect.width - buttonWidth;
+                const maxY = containerRect.height - buttonHeight;
+                
+                const clampedX = Math.max(0, Math.min(pixelX, maxX));
+                const clampedY = Math.max(0, Math.min(pixelY, maxY));
+                
+                button.style.left = clampedX + 'px';
+                button.style.top = clampedY + 'px';
+            }
+            
+            // Function to move button away from touch/click
+            function moveButton(button, event) {
+                event.preventDefault();
+                
+                const container = document.querySelector('.buttons-container');
+                const containerRect = container.getBoundingClientRect();
+                const buttonWidth = button.offsetWidth;
+                const buttonHeight = button.offsetHeight;
+                
+                // Get touch/click coordinates relative to container
+                let clientX, clientY;
+                if (event.type.includes('touch')) {
+                    clientX = event.touches[0].clientX;
+                    clientY = event.touches[0].clientY;
+                } else {
+                    clientX = event.clientX;
+                    clientY = event.clientY;
+                }
+                
+                // Calculate distance from button center
+                const buttonRect = button.getBoundingClientRect();
+                const buttonCenterX = buttonRect.left + buttonWidth / 2;
+                const buttonCenterY = buttonRect.top + buttonHeight / 2;
+                
+                const dx = clientX - buttonCenterX;
+                const dy = clientY - buttonCenterY;
+                
+                // Calculate new position (move away from touch)
+                const moveDistance = isMobile ? 120 : 100;
+                const newPercentX = button === yesButton ? buttonPositions.yes.x : buttonPositions.no.x;
+                const newPercentY = button === yesButton ? buttonPositions.yes.y : buttonPositions.no.y;
+                
+                // Update position percentages
+                if (button === yesButton) {
+                    buttonPositions.yes.x += (dx > 0 ? -1 : 1) * 15;
+                    buttonPositions.yes.y += (dy > 0 ? -1 : 1) * 12;
+                    
+                    // Keep within bounds
+                    buttonPositions.yes.x = Math.max(10, Math.min(buttonPositions.yes.x, 90));
+                    buttonPositions.yes.y = Math.max(10, Math.min(buttonPositions.yes.y, 90));
+                    
+                    updateButtonPosition(yesButton, buttonPositions.yes.x, buttonPositions.yes.y, containerRect);
+                    
+                    // Track attempts
+                    yesButton.clicks = (yesButton.clicks || 0) + 1;
+                    if (yesButton.clicks >= (isMobile ? 4 : 5)) {
+                        showMessage();
+                    }
+                } else {
+                    buttonPositions.no.x += (dx > 0 ? -1 : 1) * 15;
+                    buttonPositions.no.y += (dy > 0 ? -1 : 1) * 12;
+                    
+                    // Keep within bounds
+                    buttonPositions.no.x = Math.max(10, Math.min(buttonPositions.no.x, 90));
+                    buttonPositions.no.y = Math.max(10, Math.min(buttonPositions.no.y, 90));
+                    
+                    updateButtonPosition(noButton, buttonPositions.no.x, buttonPositions.no.y, containerRect);
+                }
+                
+                // Add a little visual feedback
+                button.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    button.style.transform = 'scale(1)';
+                }, 150);
+            }
+            
+            // Function to show Valentine's message
+            function showMessage() {
+                message.style.display = 'block';
+                
+                // Stop the buttons from moving
+                yesButton.removeEventListener('touchstart', moveYesButton);
+                noButton.removeEventListener('touchstart', moveNoButton);
+                yesButton.removeEventListener('mouseover', moveYesButton);
+                noButton.removeEventListener('mouseover', moveNoButton);
+                
+                // Change button styles
+                yesButton.style.background = 'linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%)';
+                noButton.style.background = 'linear-gradient(135deg, #FF9800 0%, #EF6C00 100%)';
+                yesButton.style.cursor = 'default';
+                noButton.style.cursor = 'default';
+                
+                // Update instructions
+                document.querySelector('.instructions').innerHTML = 
+                    '<i class="fas fa-heart"></i> You did it! Happy Valentine\'s Day! <i class="fas fa-heart"></i>';
+            }
+            
+            // Event handlers
+            function moveYesButton(e) {
+                moveButton(yesButton, e);
+            }
+            
+            function moveNoButton(e) {
+                moveButton(noButton, e);
+            }
+            
+            // Add event listeners for both touch and mouse
+            yesButton.addEventListener('touchstart', moveYesButton, { passive: false });
+            noButton.addEventListener('touchstart', moveNoButton, { passive: false });
+            yesButton.addEventListener('mouseover', moveYesButton);
+            noButton.addEventListener('mouseover', moveNoButton);
+            
+            // Prevent context menu on buttons
+            yesButton.addEventListener('contextmenu', e => e.preventDefault());
+            noButton.addEventListener('contextmenu', e => e.preventDefault());
+            
+            // Initialize buttons on load and resize
+            initializeButtons();
+            window.addEventListener('resize', initializeButtons);
+            
+            // Handle orientation change
+            window.addEventListener('orientationchange', function() {
+                setTimeout(initializeButtons, 100);
+            });
+        });
+    </script>
+</body>
+</html>
